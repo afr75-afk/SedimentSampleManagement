@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sediment Sample Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Sediment Sample Management</h1>
+    <p>Find a sample's origin and storage location</p>
+  </header>
+
+  <main class="container">
+    <section id="lookupCard" class="lookup card">
+      <label for="sampleIDInput">Sample ID</label>
+      <div class="lookup-row">
+        <input id="sampleIDInput" type="text" placeholder="Enter a sediment sample ID" autocomplete="off">
+        <button id="searchBtn" type="button">Search</button>
+      </div>
+      <p class="hint">Scan a sample QR code or search by Sample ID.</p>
+    </section>
+
+    <section id="qrActions" class="qr-actions hidden">
+      <button id="manualModeBtn" type="button" class="secondary-btn">Open Manual Search</button>
+    </section>
+
+    <section id="statusMessage" class="status" aria-live="polite"></section>
+
+    <section id="resultCard" class="card result hidden" aria-live="polite">
+      <h2 id="resultTitle">Sample Record</h2>
+      <div id="detailsGrid" class="details-grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

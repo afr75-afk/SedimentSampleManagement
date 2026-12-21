@@ -1,0 +1,50 @@
+name: Update samples.csv from Power Automate
+
+on:
+  repository_dispatch:
+    types: [update_samples_csv]
+  workflow_dispatch:
+    inputs:
+      csv_content:
+        description: "Complete samples.csv content"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-csv:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Write samples.csv
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const csv =
+              context.eventName === "repository_dispatch"
+                ? context.payload.client_payload?.csv_content
+                : context.payload.inputs?.csv_content;
+
+            if (!csv || !String(csv).trim()) {
+              throw new Error("No csv_content was provided.");
+            }
+
+            fs.writeFileSync("samples.csv", String(csv).replace(/\r?\n/g, "\n"), "utf8");
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet samples.csv; then
+            echo "No CSV changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add samples.csv
+          git commit -m "Update samples.csv from Power Automate"
+          git push
